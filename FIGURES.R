@@ -305,6 +305,7 @@ heatmap_theme <- theme_bw(base_size = 12) +
     legend.position = "right",
     strip.background = element_blank(),
     strip.text = element_text(face = "bold"),
+    plot.title = element_text(face = "bold", size = 9),
     axis.text.x = element_text(
       angle = 45,
       hjust = 1,
@@ -314,24 +315,6 @@ heatmap_theme <- theme_bw(base_size = 12) +
   )
 
 fill_limit <- 100
-
-parental_heatmap <- parental_heatmap %>%
-  mutate(
-    symbol = ifelse(
-      abs(effect) > fill_limit,
-      paste0(symbol, "\n", round(effect), "%"),
-      symbol
-    )
-  )
-
-clipping_heatmap <- clipping_heatmap %>%
-  mutate(
-    symbol = ifelse(
-      abs(effect) > fill_limit,
-      paste0(symbol, "\n", round(effect), "%"),
-      symbol
-    )
-  )
 
 p_parental <- ggplot(
   parental_heatmap,
@@ -390,8 +373,8 @@ Figure1
 ggsave(
   "Figure1_heatmaps.png",
   Figure1,
-  width = 8,
-  height = 10,
+  width = 6,
+  height = 4,
   dpi = 600
 )
 
@@ -480,10 +463,7 @@ traits_interaction <- c(
   "SRL (m/g)",
   "Conductance (mmol/m²s)",
   "Flowering period (days)",
-  "Seed number",
-  "Aboveground biomass (g)",
-  "Leaf number",
-  "LDMC (mg/g)"
+  "Aboveground biomass (g)"
 )
 
 interaction_emm <- interaction_emm %>%
@@ -518,7 +498,9 @@ interaction_emm <- interaction_emm %>%
       clip == "yes" ~ "Clipped",
       TRUE ~ as.character(clip)
     )
-  )
+  )%>%
+  
+  filter(species %in% c("A. barbata", "P. lagopus"))
 
 interaction_heatmap <- interaction_heatmap %>%
   mutate(
@@ -547,7 +529,9 @@ interaction_heatmap <- interaction_heatmap %>%
       species == "ME" ~ "M. polymorpha",
       TRUE ~ species
     )
-  )
+  )%>%
+  
+  filter(species %in% c("A. barbata", "P. lagopus"))
 
 interaction_heatmap <- interaction_heatmap %>%
   mutate(
@@ -555,10 +539,7 @@ interaction_heatmap <- interaction_heatmap %>%
       trait,
       levels = c(
         "Aboveground biomass (g)",
-        "Leaf number",
-        "Seed number",
         "SLA (cm²/g)",
-        "LDMC (mg/g)",
         "SRL (m/g)",
         "Conductance (mmol/m²s)",
         "Flowering period (days)"
@@ -575,10 +556,7 @@ Figure3_data <- interaction_emm %>%
       trait,
       levels = c(
         "Aboveground biomass (g)",
-        "Leaf number",
-        "Seed number",
         "SLA (cm²/g)",
-        "LDMC (mg/g)",
         "SRL (m/g)",
         "Conductance (mmol/m²s)",
         "Flowering period (days)"
@@ -648,7 +626,7 @@ Figure3 <- ggplot(
       gra = "Grazed mothers"
     )
   ) +
-  theme_bw(base_size = 12) +
+  theme_bw(base_size = 9) +
   theme(
     legend.position = "top",
     strip.background = element_blank()
@@ -664,8 +642,8 @@ Figure3
 ggsave(
   "Figure3_interactions.png",
   Figure3,
-  width = 9,
-  height = 15,
+  width = 4,
+  height = 8,
   dpi = 600
 )
 
