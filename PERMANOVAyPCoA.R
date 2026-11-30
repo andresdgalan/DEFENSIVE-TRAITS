@@ -306,7 +306,9 @@ vec.sig$Dim2 <- vec.sig$Axis.2 * mult
 # 13. Gráfico
 ############################################################
 
-
+sig_species <- c(
+  "A. barbata"
+)
 
 species_cols <- c(
   "A. barbata" = "#2F9C95", 
@@ -336,18 +338,19 @@ ggplot(
   
   geom_point(
     size = 3,
-    alpha = 0.8
+    alpha = 0.7
   ) +
   
-  # stat_ellipse(
-  #   aes(
-  #     colour = Species,
-  #     linetype = "Parental grazing",
-  #     group = interaction(Species, "Parental grazing")
-  #   ),
-  #   linewidth = 1,
-  #   level = 0.95
-  # ) +
+  stat_ellipse(
+    data = subset(scores, Species %in% sig_species),
+    aes(
+      colour = Species,
+      group = interaction(Species, `Parental grazing`)
+    ),
+    linewidth = 0.8,
+    alpha = 0.8,
+    show.legend = FALSE
+  ) +
   
   geom_segment(
     data = vec.sig,
@@ -395,6 +398,11 @@ ggplot(
   # ) +
   
   theme_bw() +
+  theme(
+    panel.grid = element_blank(),
+    panel.border = element_rect(colour = "black"),
+    axis.line = element_blank()
+  ) +
   
   labs(
     x = paste0(
