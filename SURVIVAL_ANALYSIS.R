@@ -418,14 +418,14 @@ p_speciesXparental <- ggplot(
   aes(
     x = time,
     y = surv,
+    colour = sp,
     linetype = trat,
     group = interaction(sp, trat)
   )
 ) +
   
   geom_step(
-    linewidth = 1.1,
-    colour = "black"
+    linewidth = 1.1
   ) +
   
   geom_text(
@@ -447,6 +447,11 @@ p_speciesXparental <- ggplot(
       facet_labels,
       label_parsed
     )
+  ) +
+  
+  scale_colour_manual(
+    values = species_cols,
+    guide = "none"
   ) +
   
   scale_linetype_manual(
@@ -497,6 +502,7 @@ p_speciesXparental <- ggplot(
     
     axis.line = element_blank()
   )
+
 
 p_speciesXparental
 
