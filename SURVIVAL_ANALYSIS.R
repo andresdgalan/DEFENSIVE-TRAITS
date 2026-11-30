@@ -1306,7 +1306,7 @@ p_traits_survival <- ggplot(
   
   theme(
     panel.grid.minor = element_blank(),
-    
+    panel.grid.major = element_blank(),
     strip.background = element_blank(),
     
     strip.text = element_text(
