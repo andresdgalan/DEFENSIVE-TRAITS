@@ -298,7 +298,7 @@ clipping_heatmap <- clipping_heatmap %>%
 # HEATMAPS
 ###############################################################################
 
-heatmap_theme <- theme_bw(base_size = 12) +
+heatmap_theme <- theme_bw(base_size = 9) +
   theme(
     panel.grid = element_blank(),
     axis.title = element_blank(),
@@ -331,7 +331,7 @@ p_parental <- ggplot(
     oob = scales::squish,
     breaks = c(-100, -50, 0, 50, 100),
     labels = c("≤−100", "−50", "0", "50", "≥100"),
-    name = "% change"
+    name = "% Change"
   ) +
   labs(title = "Parental grazing") +
   heatmap_theme
@@ -351,7 +351,7 @@ p_clipping <- ggplot(
     oob = scales::squish,
     breaks = c(-100, -50, 0, 50, 100),
     labels = c("≤−100", "−50", "0", "50", "≥100"),
-    name = "% change"
+    name = "% Change"
   ) +
   labs(title = "Within-generation grazing") +
   heatmap_theme +
