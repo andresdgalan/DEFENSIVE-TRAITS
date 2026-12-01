@@ -587,7 +587,8 @@ Figure3 <- ggplot(
   aes(
     x = clip,
     y = value,
-    colour = trat,
+    colour = species,
+    linetype = trat,
     group = trat
   )
 ) +
@@ -618,13 +619,19 @@ Figure3 <- ggplot(
   ) +
   scale_colour_manual(
     values = c(
-      ex = "black",
-      gra = "firebrick"
-    ),
+      "A. barbata" = "#2F9C95",
+      "P. lagopus" = "#C0392B"
+    )) +
+    scale_linetype_manual(
+      values = c(
+        ex = "solid",
+        gra = "22"
+      ),
     labels = c(
-      ex = "Ungrazed mothers",
-      gra = "Grazed mothers"
-    )
+      ex = "Ungrazed parents",
+      gra = "Grazed parents"
+    ),
+    name = ""
   ) +
   theme_bw(base_size = 9) +
   theme(
@@ -635,7 +642,8 @@ Figure3 <- ggplot(
     x = "Within-generation clipping",
     y = "Estimated marginal mean (95% CI)",
     colour = ""
-  )
+  ) + 
+  guides(colour = "none")
 
 Figure3
 
