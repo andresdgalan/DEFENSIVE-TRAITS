@@ -345,12 +345,20 @@ ggplot(
     data = subset(scores, Species %in% sig_species),
     aes(
       colour = Species,
+      linetype = `Parental grazing`,
       group = interaction(Species, `Parental grazing`)
     ),
     linewidth = 0.8,
     alpha = 0.8,
     show.legend = FALSE
   ) +
+  
+  scale_linetype_manual(
+    values = c(
+      Ungrazed = "solid",
+      Grazed = "22"
+    )
+    )+
   
   geom_segment(
     data = vec.sig,
@@ -367,18 +375,11 @@ ggplot(
       length = unit(0.20, "cm")
     )
   ) +
-  scale_linetype_manual(
-    values = c(
-      "ex"  = "solid",
-      "gra" = "dashed"
-    )
-  ) +
   
   scale_colour_manual(
     values = species_cols
   ) +
-
-
+  
   geom_text_repel(
     data = vec.sig.lab,
     aes(
